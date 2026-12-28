@@ -1,0 +1,220 @@
+actual,predicted,count,Task,Model
+Facility & Environment,Facility & Environment,197,Category,SVM
+Facility & Environment,Location & Parking,1,Category,SVM
+Facility & Environment,Medical Service,9,Category,SVM
+Facility & Environment,Overall Experience,12,Category,SVM
+Facility & Environment,Price & Payment,1,Category,SVM
+Facility & Environment,Process & Administration,3,Category,SVM
+Facility & Environment,Staff & Service,11,Category,SVM
+Facility & Environment,Waiting Time,2,Category,SVM
+Location & Parking,Facility & Environment,1,Category,SVM
+Location & Parking,Location & Parking,26,Category,SVM
+Location & Parking,Medical Service,1,Category,SVM
+Location & Parking,Overall Experience,4,Category,SVM
+Location & Parking,Price & Payment,1,Category,SVM
+Location & Parking,Process & Administration,0,Category,SVM
+Location & Parking,Staff & Service,4,Category,SVM
+Location & Parking,Waiting Time,0,Category,SVM
+Medical Service,Facility & Environment,17,Category,SVM
+Medical Service,Location & Parking,2,Category,SVM
+Medical Service,Medical Service,526,Category,SVM
+Medical Service,Overall Experience,41,Category,SVM
+Medical Service,Price & Payment,9,Category,SVM
+Medical Service,Process & Administration,14,Category,SVM
+Medical Service,Staff & Service,21,Category,SVM
+Medical Service,Waiting Time,31,Category,SVM
+Overall Experience,Facility & Environment,3,Category,SVM
+Overall Experience,Location & Parking,2,Category,SVM
+Overall Experience,Medical Service,45,Category,SVM
+Overall Experience,Overall Experience,2423,Category,SVM
+Overall Experience,Price & Payment,3,Category,SVM
+Overall Experience,Process & Administration,5,Category,SVM
+Overall Experience,Staff & Service,18,Category,SVM
+Overall Experience,Waiting Time,5,Category,SVM
+Price & Payment,Facility & Environment,0,Category,SVM
+Price & Payment,Location & Parking,0,Category,SVM
+Price & Payment,Medical Service,9,Category,SVM
+Price & Payment,Overall Experience,15,Category,SVM
+Price & Payment,Price & Payment,63,Category,SVM
+Price & Payment,Process & Administration,4,Category,SVM
+Price & Payment,Staff & Service,3,Category,SVM
+Price & Payment,Waiting Time,1,Category,SVM
+Process & Administration,Facility & Environment,3,Category,SVM
+Process & Administration,Location & Parking,0,Category,SVM
+Process & Administration,Medical Service,10,Category,SVM
+Process & Administration,Overall Experience,16,Category,SVM
+Process & Administration,Price & Payment,0,Category,SVM
+Process & Administration,Process & Administration,297,Category,SVM
+Process & Administration,Staff & Service,12,Category,SVM
+Process & Administration,Waiting Time,12,Category,SVM
+Staff & Service,Facility & Environment,27,Category,SVM
+Staff & Service,Location & Parking,0,Category,SVM
+Staff & Service,Medical Service,32,Category,SVM
+Staff & Service,Overall Experience,33,Category,SVM
+Staff & Service,Price & Payment,1,Category,SVM
+Staff & Service,Process & Administration,19,Category,SVM
+Staff & Service,Staff & Service,1266,Category,SVM
+Staff & Service,Waiting Time,24,Category,SVM
+Waiting Time,Facility & Environment,7,Category,SVM
+Waiting Time,Location & Parking,1,Category,SVM
+Waiting Time,Medical Service,18,Category,SVM
+Waiting Time,Overall Experience,9,Category,SVM
+Waiting Time,Price & Payment,1,Category,SVM
+Waiting Time,Process & Administration,7,Category,SVM
+Waiting Time,Staff & Service,5,Category,SVM
+Waiting Time,Waiting Time,298,Category,SVM
+Facility & Environment,Facility & Environment,97,Category,KNN
+Facility & Environment,Location & Parking,1,Category,KNN
+Facility & Environment,Medical Service,5,Category,KNN
+Facility & Environment,Overall Experience,116,Category,KNN
+Facility & Environment,Price & Payment,0,Category,KNN
+Facility & Environment,Process & Administration,1,Category,KNN
+Facility & Environment,Staff & Service,15,Category,KNN
+Facility & Environment,Waiting Time,1,Category,KNN
+Location & Parking,Facility & Environment,1,Category,KNN
+Location & Parking,Location & Parking,10,Category,KNN
+Location & Parking,Medical Service,1,Category,KNN
+Location & Parking,Overall Experience,20,Category,KNN
+Location & Parking,Price & Payment,0,Category,KNN
+Location & Parking,Process & Administration,0,Category,KNN
+Location & Parking,Staff & Service,5,Category,KNN
+Location & Parking,Waiting Time,0,Category,KNN
+Medical Service,Facility & Environment,6,Category,KNN
+Medical Service,Location & Parking,0,Category,KNN
+Medical Service,Medical Service,307,Category,KNN
+Medical Service,Overall Experience,281,Category,KNN
+Medical Service,Price & Payment,0,Category,KNN
+Medical Service,Process & Administration,9,Category,KNN
+Medical Service,Staff & Service,33,Category,KNN
+Medical Service,Waiting Time,25,Category,KNN
+Overall Experience,Facility & Environment,3,Category,KNN
+Overall Experience,Location & Parking,1,Category,KNN
+Overall Experience,Medical Service,36,Category,KNN
+Overall Experience,Overall Experience,2312,Category,KNN
+Overall Experience,Price & Payment,0,Category,KNN
+Overall Experience,Process & Administration,11,Category,KNN
+Overall Experience,Staff & Service,134,Category,KNN
+Overall Experience,Waiting Time,7,Category,KNN
+Price & Payment,Facility & Environment,0,Category,KNN
+Price & Payment,Location & Parking,0,Category,KNN
+Price & Payment,Medical Service,7,Category,KNN
+Price & Payment,Overall Experience,68,Category,KNN
+Price & Payment,Price & Payment,6,Category,KNN
+Price & Payment,Process & Administration,2,Category,KNN
+Price & Payment,Staff & Service,10,Category,KNN
+Price & Payment,Waiting Time,2,Category,KNN
+Process & Administration,Facility & Environment,1,Category,KNN
+Process & Administration,Location & Parking,0,Category,KNN
+Process & Administration,Medical Service,18,Category,KNN
+Process & Administration,Overall Experience,153,Category,KNN
+Process & Administration,Price & Payment,0,Category,KNN
+Process & Administration,Process & Administration,130,Category,KNN
+Process & Administration,Staff & Service,37,Category,KNN
+Process & Administration,Waiting Time,11,Category,KNN
+Staff & Service,Facility & Environment,6,Category,KNN
+Staff & Service,Location & Parking,0,Category,KNN
+Staff & Service,Medical Service,20,Category,KNN
+Staff & Service,Overall Experience,342,Category,KNN
+Staff & Service,Price & Payment,0,Category,KNN
+Staff & Service,Process & Administration,2,Category,KNN
+Staff & Service,Staff & Service,1019,Category,KNN
+Staff & Service,Waiting Time,13,Category,KNN
+Waiting Time,Facility & Environment,1,Category,KNN
+Waiting Time,Location & Parking,0,Category,KNN
+Waiting Time,Medical Service,27,Category,KNN
+Waiting Time,Overall Experience,121,Category,KNN
+Waiting Time,Price & Payment,1,Category,KNN
+Waiting Time,Process & Administration,6,Category,KNN
+Waiting Time,Staff & Service,17,Category,KNN
+Waiting Time,Waiting Time,173,Category,KNN
+Facility & Environment,Facility & Environment,57,Category,Naive Bayes
+Facility & Environment,Location & Parking,0,Category,Naive Bayes
+Facility & Environment,Medical Service,10,Category,Naive Bayes
+Facility & Environment,Overall Experience,92,Category,Naive Bayes
+Facility & Environment,Price & Payment,0,Category,Naive Bayes
+Facility & Environment,Process & Administration,1,Category,Naive Bayes
+Facility & Environment,Staff & Service,75,Category,Naive Bayes
+Facility & Environment,Waiting Time,1,Category,Naive Bayes
+Location & Parking,Facility & Environment,0,Category,Naive Bayes
+Location & Parking,Location & Parking,0,Category,Naive Bayes
+Location & Parking,Medical Service,1,Category,Naive Bayes
+Location & Parking,Overall Experience,22,Category,Naive Bayes
+Location & Parking,Price & Payment,0,Category,Naive Bayes
+Location & Parking,Process & Administration,0,Category,Naive Bayes
+Location & Parking,Staff & Service,14,Category,Naive Bayes
+Location & Parking,Waiting Time,0,Category,Naive Bayes
+Medical Service,Facility & Environment,1,Category,Naive Bayes
+Medical Service,Location & Parking,0,Category,Naive Bayes
+Medical Service,Medical Service,411,Category,Naive Bayes
+Medical Service,Overall Experience,193,Category,Naive Bayes
+Medical Service,Price & Payment,0,Category,Naive Bayes
+Medical Service,Process & Administration,6,Category,Naive Bayes
+Medical Service,Staff & Service,38,Category,Naive Bayes
+Medical Service,Waiting Time,12,Category,Naive Bayes
+Overall Experience,Facility & Environment,0,Category,Naive Bayes
+Overall Experience,Location & Parking,0,Category,Naive Bayes
+Overall Experience,Medical Service,37,Category,Naive Bayes
+Overall Experience,Overall Experience,2231,Category,Naive Bayes
+Overall Experience,Price & Payment,0,Category,Naive Bayes
+Overall Experience,Process & Administration,1,Category,Naive Bayes
+Overall Experience,Staff & Service,233,Category,Naive Bayes
+Overall Experience,Waiting Time,2,Category,Naive Bayes
+Price & Payment,Facility & Environment,0,Category,Naive Bayes
+Price & Payment,Location & Parking,0,Category,Naive Bayes
+Price & Payment,Medical Service,17,Category,Naive Bayes
+Price & Payment,Overall Experience,65,Category,Naive Bayes
+Price & Payment,Price & Payment,0,Category,Naive Bayes
+Price & Payment,Process & Administration,2,Category,Naive Bayes
+Price & Payment,Staff & Service,8,Category,Naive Bayes
+Price & Payment,Waiting Time,3,Category,Naive Bayes
+Process & Administration,Facility & Environment,0,Category,Naive Bayes
+Process & Administration,Location & Parking,0,Category,Naive Bayes
+Process & Administration,Medical Service,39,Category,Naive Bayes
+Process & Administration,Overall Experience,114,Category,Naive Bayes
+Process & Administration,Price & Payment,0,Category,Naive Bayes
+Process & Administration,Process & Administration,112,Category,Naive Bayes
+Process & Administration,Staff & Service,74,Category,Naive Bayes
+Process & Administration,Waiting Time,11,Category,Naive Bayes
+Staff & Service,Facility & Environment,2,Category,Naive Bayes
+Staff & Service,Location & Parking,0,Category,Naive Bayes
+Staff & Service,Medical Service,47,Category,Naive Bayes
+Staff & Service,Overall Experience,177,Category,Naive Bayes
+Staff & Service,Price & Payment,0,Category,Naive Bayes
+Staff & Service,Process & Administration,4,Category,Naive Bayes
+Staff & Service,Staff & Service,1165,Category,Naive Bayes
+Staff & Service,Waiting Time,7,Category,Naive Bayes
+Waiting Time,Facility & Environment,0,Category,Naive Bayes
+Waiting Time,Location & Parking,0,Category,Naive Bayes
+Waiting Time,Medical Service,65,Category,Naive Bayes
+Waiting Time,Overall Experience,87,Category,Naive Bayes
+Waiting Time,Price & Payment,0,Category,Naive Bayes
+Waiting Time,Process & Administration,7,Category,Naive Bayes
+Waiting Time,Staff & Service,21,Category,Naive Bayes
+Waiting Time,Waiting Time,166,Category,Naive Bayes
+negative,negative,1038,Sentiment,SVM
+negative,neutral,306,Sentiment,SVM
+negative,positive,56,Sentiment,SVM
+neutral,negative,320,Sentiment,SVM
+neutral,neutral,1299,Sentiment,SVM
+neutral,positive,148,Sentiment,SVM
+positive,negative,77,Sentiment,SVM
+positive,neutral,202,Sentiment,SVM
+positive,positive,2185,Sentiment,SVM
+negative,negative,743,Sentiment,KNN
+negative,neutral,450,Sentiment,KNN
+negative,positive,207,Sentiment,KNN
+neutral,negative,246,Sentiment,KNN
+neutral,neutral,1188,Sentiment,KNN
+neutral,positive,333,Sentiment,KNN
+positive,negative,49,Sentiment,KNN
+positive,neutral,222,Sentiment,KNN
+positive,positive,2193,Sentiment,KNN
+negative,negative,942,Sentiment,Naive Bayes
+negative,neutral,367,Sentiment,Naive Bayes
+negative,positive,91,Sentiment,Naive Bayes
+neutral,negative,270,Sentiment,Naive Bayes
+neutral,neutral,1221,Sentiment,Naive Bayes
+neutral,positive,276,Sentiment,Naive Bayes
+positive,negative,67,Sentiment,Naive Bayes
+positive,neutral,192,Sentiment,Naive Bayes
+positive,positive,2205,Sentiment,Naive Bayes

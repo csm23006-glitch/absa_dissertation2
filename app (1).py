@@ -29,6 +29,10 @@ def load_data():
     df = pd.read_csv(DATA_FILE)
     df["date"] = pd.to_datetime(df["date"], format="%m/%d/%Y", errors="coerce")
     df["year"] = df["date"].dt.year.astype("Int64")
+    df["ATE_Aspect_Term"] = df["ATE_Aspect_Term"].replace({
+        "wait": "waiting", "waiting time": "waiting", "center": "centre",
+        "doctors": "doctor", "nurses": "nurse", "results": "result", "reports": "report",
+    })
     return df
 
 
@@ -113,6 +117,14 @@ with tab_overview:
     st.plotly_chart(fig)
     st.dataframe(yearly_rating)
 
+with tab_overview:
+    st.subheader("Heatmap: rating by year")
+    heat = pd.crosstab(ov["Rating"], ov["year"]).reindex([5, 4, 3, 2, 1], fill_value=0)
+    heat.index = [f"{i} star" for i in heat.index]
+    fig = px.imshow(heat, text_auto=True, aspect="auto", color_continuous_scale="Teal",
+                    labels={"x": "Year", "y": "", "color": "Reviews"})
+    st.plotly_chart(fig)
+
 with tab_aspect:
     table = summarise(view, "ACD_Aspect_Category")
     long = table[ORDER].reset_index().melt(
@@ -128,6 +140,11 @@ with tab_aspect:
     st.dataframe(table)
     st.caption("Net score = % positive minus % negative.")
 
+    st.subheader("Heatmap: aspect by sentiment")
+    fig = px.imshow(table[ORDER], text_auto=".1f", aspect="auto", color_continuous_scale="Teal",
+                    labels={"x": "Sentiment", "y": "", "color": "% of mentions"})
+    st.plotly_chart(fig)
+
     st.subheader("Most mentioned aspect terms")
     sentiment = st.radio("Sentiment", ["negative", "positive", "neutral"], horizontal=True)
     terms = view[
@@ -141,6 +158,25 @@ with tab_aspect:
         fig.update_layout(yaxis={"autorange": "reversed", "title": None}, xaxis_title="Mentions")
         st.plotly_chart(fig)
 
+with tab_aspect:
+    named = view[view["ATE_Aspect_Term"] != "overall experience"]
+    if not named.empty:
+        st.subheader("Heatmap: aspect term by sentiment")
+        top = named["ATE_Aspect_Term"].value_counts().head(15).index
+        mix = pd.crosstab(named["ATE_Aspect_Term"], named["ASC_Sentiment"], normalize="index")
+        mix = mix.reindex(index=top, columns=ORDER, fill_value=0) * 100
+        fig = px.imshow(mix, text_auto=".0f", aspect="auto", color_continuous_scale="Teal",
+                        labels={"x": "Sentiment", "y": "", "color": "% of term"})
+        st.plotly_chart(fig)
+
+        st.subheader("What does a term refer to?")
+        term = st.selectbox("Aspect term", top)
+        for label in ["positive", "negative"]:
+            examples = named[(named["ATE_Aspect_Term"] == term)
+                             & (named["ASC_Sentiment"] == label)]["sentence"].drop_duplicates()
+            st.markdown(f"**{label.title()} examples** ({len(examples):,} sentences)")
+            st.dataframe(examples.head(5), hide_index=True)
+
 with tab_trend:
     yearly = view.groupby(["year", "ASC_Sentiment"]).size().unstack(fill_value=0)
     yearly = yearly.div(yearly.sum(axis=1), axis=0).mul(100).reset_index()
@@ -150,6 +186,18 @@ with tab_trend:
                   color_discrete_map=COLOURS)
     st.plotly_chart(fig)
     st.caption("Years with few reviews can swing sharply.")
+
+with tab_trend:
+    st.subheader("Heatmap: net score by aspect and year")
+    net = view.groupby(["ACD_Aspect_Category", "year"])["ASC_Sentiment"].agg(
+        lambda x: ((x == "positive").mean() - (x == "negative").mean()) * 100
+        if len(x) >= 10 else float("nan")
+    ).unstack()
+    net.columns = net.columns.astype(str)
+    fig = px.imshow(net, text_auto=".0f", aspect="auto", color_continuous_scale="RdYlGn",
+                    zmin=-100, zmax=100, labels={"x": "Year", "y": "", "color": "Net score"})
+    st.plotly_chart(fig)
+    st.caption("Blank cells have fewer than 10 mentions.")
 
 with tab_reviews:
     word = st.text_input("Search sentences", placeholder="e.g. waiting")
@@ -182,3 +230,27 @@ with tab_model:
             st.image(str(find(name)))
         else:
             st.warning(f"{name} is not in the repository. Upload it to show this ROC chart.")
+
+    st.subheader("Confusion matrix")
+    if find("confusion.csv").exists():
+        cm = pd.read_csv(find("confusion.csv"))
+        task = st.radio("Task", ["Sentiment", "Category"], horizontal=True)
+        model = st.radio("Model", ["SVM", "KNN", "Naive Bayes"], horizontal=True)
+        grid = cm[(cm["Task"] == task) & (cm["Model"] == model)].pivot(
+            index="actual", columns="predicted", values="count")
+        fig = px.imshow(grid, text_auto=True, aspect="auto", color_continuous_scale="Teal",
+                        labels={"x": "Predicted", "y": "V3 label", "color": "Sentences"})
+        st.plotly_chart(fig)
+    else:
+        st.info("Upload confusion.csv to show the confusion matrix.")
+
+    st.subheader("Model scores")
+    cv = pd.read_csv(find("model_cv.csv"))
+    measures = ["Accuracy", "Macro F1", "ROC AUC"]
+    for task_name, part in cv.groupby("Task"):
+        fig = px.imshow(part.set_index("Model")[measures], text_auto=".3f", aspect="auto",
+                        color_continuous_scale="Teal", zmin=0, zmax=1, title=task_name)
+        st.plotly_chart(fig)
+    long = cv.melt(["Task", "Model"], measures, var_name="Measure", value_name="Score")
+    fig = px.bar(long, x="Measure", y="Score", color="Model", barmode="group", facet_col="Task")
+    st.plotly_chart(fig)
