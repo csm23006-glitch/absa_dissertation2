@@ -236,7 +236,7 @@ with tab_aspect:
         top = named["ATE_Aspect_Term"].value_counts().head(15).index
         mix = pd.crosstab(named["ATE_Aspect_Term"], named["ASC_Sentiment"], normalize="index")
         mix = mix.reindex(index=top, columns=ORDER, fill_value=0) * 100
-        fig = px.imshow(mix, text_auto=".0f", aspect="auto", color_continuous_scale="Orange",
+        fig = px.imshow(mix, text_auto=".0f", aspect="auto", color_continuous_scale="Teal",
                         labels={"x": "Sentiment", "y": "", "color": "% of term"})
         st.plotly_chart(fig)
 
@@ -316,6 +316,6 @@ with tab_model:
     model = st.radio("Model", ["SVM", "KNN", "Naive Bayes"], horizontal=True)
     grid = cm[(cm["Task"] == task) & (cm["Model"] == model)].pivot(
         index="actual", columns="predicted", values="count")
-    fig = px.imshow(grid, text_auto=True, aspect="auto", color_continuous_scale="Purple",
+    fig = px.imshow(grid, text_auto=True, aspect="auto", color_continuous_scale=["#FFFFFF", MODEL_COLOURS[model]],
                     labels={"x": "Predicted", "y": "Category", "color": "Sentences"})
     st.plotly_chart(fig)
