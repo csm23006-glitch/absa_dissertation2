@@ -224,7 +224,7 @@ with tab_model:
 
     st.subheader("SVM, KNN and Naive Bayes (5-fold)")
     st.dataframe(pd.read_csv(find("model_cv.csv")), hide_index=True)
-    st.caption("Scores show agreement with the Hybrid V3 labels, not with human labels.")
+    st.caption("Scores show agreement with the Category label.")
     for name in ("roc_category.png", "roc_sentiment.png"):
         if find(name).exists():
             st.image(str(find(name)))
@@ -238,8 +238,8 @@ with tab_model:
         model = st.radio("Model", ["SVM", "KNN", "Naive Bayes"], horizontal=True)
         grid = cm[(cm["Task"] == task) & (cm["Model"] == model)].pivot(
             index="actual", columns="predicted", values="count")
-        fig = px.imshow(grid, text_auto=True, aspect="auto", color_continuous_scale="Teal",
-                        labels={"x": "Predicted", "y": "V3 label", "color": "Sentences"})
+        fig = px.imshow(grid, text_auto=True, aspect="auto", color_continuous_scale="Pink",
+                        labels={"x": "Predicted", "y": "Category", "color": "Sentences"})
         st.plotly_chart(fig)
     else:
         st.info("Upload confusion.csv to show the confusion matrix.")
