@@ -185,6 +185,8 @@ with tab_overview:
     fig.update_xaxes(type="category")
     st.plotly_chart(fig)
     st.dataframe(yearly_rating)
+    
+color_continuous_scale=["#FFFFFF", MODEL_COLOURS[model]]
 
 with tab_overview:
     st.subheader("Heatmap: rating by year")
