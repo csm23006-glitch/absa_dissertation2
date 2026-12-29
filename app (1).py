@@ -238,7 +238,7 @@ with tab_model:
         model = st.radio("Model", ["SVM", "KNN", "Naive Bayes"], horizontal=True)
         grid = cm[(cm["Task"] == task) & (cm["Model"] == model)].pivot(
             index="actual", columns="predicted", values="count")
-        fig = px.imshow(grid, text_auto=True, aspect="auto", color_continuous_scale="Pink",
+        fig = px.imshow(grid, text_auto=True, aspect="auto", color_continuous_scale="Teal",
                         labels={"x": "Predicted", "y": "Category", "color": "Sentences"})
         st.plotly_chart(fig)
     else:
