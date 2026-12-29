@@ -135,8 +135,8 @@ view = df[
     & df["ACD_Aspect_Category"].isin(chosen_cats)
 ]
 
-st.title("What patients say about their medical checkup")
-st.caption("Figures and tabs show LifeCare Bangsar South only (Hybrid V3).")
+st.title("Aspect-Based Sentiment Analysis for LifeCare's Patients' Review ")
+st.caption("Figures and tabs show LifeCare Bangsar South Overview.")
 if view.empty:
     st.info("No reviews match these filters. Select at least one category.")
     st.stop()
@@ -234,7 +234,7 @@ with tab_aspect:
         top = named["ATE_Aspect_Term"].value_counts().head(15).index
         mix = pd.crosstab(named["ATE_Aspect_Term"], named["ASC_Sentiment"], normalize="index")
         mix = mix.reindex(index=top, columns=ORDER, fill_value=0) * 100
-        fig = px.imshow(mix, text_auto=".0f", aspect="auto", color_continuous_scale="Teal",
+        fig = px.imshow(mix, text_auto=".0f", aspect="auto", color_continuous_scale="Orange",
                         labels={"x": "Sentiment", "y": "", "color": "% of term"})
         st.plotly_chart(fig)
 
@@ -299,7 +299,7 @@ with tab_model:
     measures = ["Accuracy", "Macro F1", "ROC AUC"]
     for task_name, part in cv.groupby("Task"):
         fig = px.imshow(part.set_index("Model")[measures], text_auto=".3f", aspect="auto",
-                        color_continuous_scale="Teal", zmin=0, zmax=1, title=task_name)
+                        color_continuous_scale="Greens", zmin=0, zmax=1, title=task_name)
         st.plotly_chart(fig)
 
     st.subheader("ROC curves")
@@ -314,6 +314,6 @@ with tab_model:
     model = st.radio("Model", ["SVM", "KNN", "Naive Bayes"], horizontal=True)
     grid = cm[(cm["Task"] == task) & (cm["Model"] == model)].pivot(
         index="actual", columns="predicted", values="count")
-    fig = px.imshow(grid, text_auto=True, aspect="auto", color_continuous_scale="Teal",
-                    labels={"x": "Predicted", "y": "V3 label", "color": "Sentences"})
+    fig = px.imshow(grid, text_auto=True, aspect="auto", color_continuous_scale="Purple",
+                    labels={"x": "Predicted", "y": "Category", "color": "Sentences"})
     st.plotly_chart(fig)
